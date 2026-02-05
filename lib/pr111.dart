@@ -2,93 +2,72 @@ import 'dart:io';
 import 'dart:math';
 
 void main() {
-  print('Выберите операцию:');
-  print('1 - Арифметические');
-  print('2 - Сравнение');
-  print('3 - Логические');
-  stdout.write(': ');
-  var choice = stdin.readLineSync();
-  
-  if (choice == '1') {
-    arif();
-  } else if (choice == '2') {
-    srav();
-  } else if (choice == '3') {
-    logi();
-  } else {
-    print('Неверный выбор');
-  }
-}
+  print('Выберите:\n 1 - Арифметика\n 2 - Сравнение\n 3 - Логика');
+  var vybor = stdin.readLineSync();
 
-void arif() {
-  stdout.write('Введите первое число: ');
-  var a = double.parse(stdin.readLineSync()!);
-  stdout.write('Введите второе число: ');
-  var b = double.parse(stdin.readLineSync()!);
-  stdout.write('Выберите операцию (+, -, *, /, ~/, %, ^): ');
-  var op = stdin.readLineSync();
-  
-  if (op == '+') {
-    print('$a + $b = ${a + b}');
-  } else if (op == '-') {
-    print('$a - $b = ${a - b}');
-  } else if (op == '*') {
-    print('$a * $b = ${a * b}');
-  } else if (op == '/') {
-    if (b != 0) {
-      print('$a / $b = ${a / b}');
-    } else {
-      print('Ошибка: деление на ноль');
-    }
-  } else if (op == '~/') {
-    if (b != 0) {
-      print('$a ~/ $b = ${a ~/ b}');
-    } else {
-      print('Ошибка: деление на ноль');
-    }
-  } else if (op == '%') {
-    if (b != 0) {
-      print('$a % $b = ${a % b}');
-    } else {
-      print('Ошибка: деление на ноль');
-    }
-  } else if (op == '^') {
-    print('$a ^ $b = ${pow(a, b)}');
-  } else {
-    print('Неизвестная операция');
-  }
-}
+  switch (vybor) {
+    case '1':
+      print('Введи первое число:');
+      var a = double.parse(stdin.readLineSync()!);
+      print('Введи второе число:');
+      var b = double.parse(stdin.readLineSync()!);
+      print('(+, -, *, /, ~/, %, ^)');
+      var znak = stdin.readLineSync();
 
-void srav() {
-  stdout.write('Введите первое число: ');
-  var a = double.parse(stdin.readLineSync()!);
-  stdout.write('Введите второе число: ');
-  var b = double.parse(stdin.readLineSync()!);
-  
-  print('$a == $b: ${a == b}');
-  print('$a != $b: ${a != b}');
-  print('$a > $b: ${a > b}');
-  print('$a < $b: ${a < b}');
-  print('$a >= $b: ${a >= b}');
-  print('$a <= $b: ${a <= b}');
-}
+      switch (znak) {
+        case '+':
+          print('$a + $b = ${a + b}');
+          break;
+        case '-':
+          print('$a - $b = ${a - b}');
+          break;
+        case '*':
+          print('$a * $b = ${a * b}');
+          break;
+        case '/':
+          print('$a / $b = ${a / b}');
+          break;
+        case '~/':
+          print('$a ~/ $b = ${a ~/ b}');
+          break;
+        case '%':
+          print('$a % $b = ${a % b}');
+          break;
+        case '^':
+          print('$a ^ $b = ${pow(a, b)}');
+          break;
+        default:
+          print('Неизвестная операция');
+      }
+      break;
 
-void logi() {
-  bool log(String prompt) {
-    while (true) {
-      stdout.write(prompt);
-      var input = stdin.readLineSync()!.toLowerCase();
-      if (input == 'true') return true;
-      if (input == 'false') return false;
-      print('Введите true или false');
-    }
+    case '2':
+      print('Введи первое число:');
+      var a = double.parse(stdin.readLineSync()!);
+      print('Введи второе число:');
+      var b = double.parse(stdin.readLineSync()!);
+
+      print('$a == $b? ${a == b}');
+      print('$a != $b? ${a != b}');
+      print('$a > $b? ${a > b}');
+      print('$a < $b? ${a < b}');
+      print('$a >= $b? ${a >= b}');
+      print('$a <= $b? ${a <= b}');
+      break;
+
+    case '3':
+      print('Первое значение (true или false):');
+      var a = stdin.readLineSync() == 'true';
+      print('Второе значение (true или false):');
+      var b = stdin.readLineSync() == 'true';
+
+      print('$a && $b = ${a && b}');
+      print('$a || $b = ${a || b}');
+      print('!$a = ${!a}');
+      print('!$b = ${!b}');
+      break;
+
+    default:
+      print('Нет такого варианта');
   }
-  
-  var a = log('Введите первое значение (true/false): ');
-  var b = log('Введите второе значение (true/false): ');
-  
-  print('$a && $b = ${a && b}');
-  print('$a || $b = ${a || b}');
-  print('!$a = ${!a}');
-  print('!$b = ${!b}');
 }
